@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --env-file-if-exists=.env preview.mjs",
+    "start": "node preview.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
