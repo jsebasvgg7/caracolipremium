@@ -17,7 +17,7 @@ En la versión publicada, configura las mismas variables en el entorno del servi
 
 ## Registro comercial en SheetDB
 
-1. Crea una hoja privada y añade estos encabezados en la fila 1, en este orden: `fecha`, `nombre`, `whatsapp`, `correo`, `area`, `objetivo`.
+1. Crea una hoja privada y añade estos encabezados en la fila 1, en este orden: `fecha`, `nombre`, `whatsapp`, `correo`, `area`, `objetivo`, `referido_por`. Si la hoja ya existe, agrega `referido_por` como una nueva columna sin borrar los datos existentes.
 2. Conecta la hoja a SheetDB y configura `SHEETDB_URL` en el entorno del sitio con el enlace `https://sheetdb.io/api/v1/<id>`. Puedes seleccionar una pestaña específica añadiendo `?sheet=NombreDeLaPestaña`.
 3. Si la API requiere autenticación, configura `SHEETDB_AUTHORIZATION` en el entorno del servidor con el valor completo del encabezado `Authorization`, incluido el esquema. Mantén estos datos en el servidor y limita los permisos de la API a crear filas.
 4. Envía una solicitud de prueba y comprueba que aparece en la hoja. Al confirmar el registro, la página ofrece un enlace para continuar por WhatsApp.

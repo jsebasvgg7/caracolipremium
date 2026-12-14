@@ -33,12 +33,13 @@ async function createLead(request, env, origin) {
   const correo = field(data, 'correo')
   const area = field(data, 'area')
   const objetivo = field(data, 'objetivo')
+  const referido_por = field(data, 'referido_por')
   const digits = whatsapp.replace(/\D/g, '')
 
   if (!nombre || nombre.length > 100 || !/^\+?[\d ()-]{7,25}$/.test(whatsapp) ||
       digits.length < 7 || digits.length > 15 ||
       (correo && (correo.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo))) ||
-      !areas.has(area) || !goals.has(objetivo) || field(data, 'sitio_web')) {
+      !areas.has(area) || !goals.has(objetivo) || referido_por.length > 100 || field(data, 'sitio_web')) {
     return json(400, { saved: false })
   }
 
@@ -64,6 +65,7 @@ async function createLead(request, env, origin) {
           correo,
           area,
           objetivo,
+          referido_por,
         }],
       }),
       redirect: 'error',

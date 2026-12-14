@@ -7,6 +7,7 @@ const files = [
   ['/logo.webp', 'src/assets/logo.webp', 'image/webp'],
   ['/marca.webp', 'src/assets/marca.webp', 'image/webp'],
   ['/paisaje.webp', 'src/assets/paisaje.webp', 'image/webp'],
+  ...[1, 2, 3, 4].map((i) => [`/galeria-${i}.webp`, `src/assets/galeria-${i}.webp`, 'image/webp']),
 ]
 const assets = Object.fromEntries(await Promise.all(files.map(async ([url, file, mimeType]) =>
   [url, [mimeType, (await readFile(file)).toString('base64')]]
