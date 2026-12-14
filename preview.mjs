@@ -12,7 +12,8 @@ if (portFlag !== -1) port = Number(process.argv[portFlag + 1]) || port
 createServer(async (incoming, outgoing) => {
   try {
     const hasBody = incoming.method !== 'GET' && incoming.method !== 'HEAD'
-    const request = new Request(`http://${incoming.headers.host}${incoming.url}`, {
+    const protocol = process.env.RENDER === 'true' && incoming.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'
+    const request = new Request(`${protocol}://${incoming.headers.host}${incoming.url}`, {
       method: incoming.method,
       headers: incoming.headers,
       ...(hasBody ? { body: incoming, duplex: 'half' } : {}),
